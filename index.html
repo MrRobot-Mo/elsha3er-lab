@@ -3,125 +3,303 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elsha3er Lab</title>
+    <title>Elsha3er Lab — Secure Access</title>
     <style>
+        /* Reset & Base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0b0e14;
-            color: #e0e0e0;
+            background: #0a0c0f;
+            color: #00ffc8;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            text-align: center;
-            padding: 20px;
+            overflow: hidden;
+            position: relative;
         }
-        .container {
-            max-width: 900px;
+
+        /* Matrix Rain Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.15;
         }
-        h1 {
-            font-size: 4rem;
+
+        /* Scanline Overlay (CRT effect) */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            width: 90%;
+            padding: 40px 20px;
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            border-radius: 12px;
+            background: rgba(10, 12, 15, 0.85);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 0 60px rgba(0, 255, 200, 0.04);
+            text-align: center;
+        }
+
+        .glitch {
+            font-size: 3.2rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #00b4d8, #0077b6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+            letter-spacing: 4px;
+            color: #00ffc8;
+            text-shadow: 0 0 8px rgba(0, 255, 200, 0.3), 0 0 20px rgba(0, 255, 200, 0.1);
+            margin-bottom: 6px;
+            word-break: break-word;
+            animation: flicker 3s infinite;
         }
+
+        .glitch span {
+            display: inline-block;
+            animation: glitch 2.5s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 1px); }
+            40% { transform: translate(2px, -1px); }
+            60% { transform: translate(-1px, 2px); }
+            80% { transform: translate(1px, -2px); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            3% { opacity: 0.6; }
+            6% { opacity: 1; }
+            7% { opacity: 0.8; }
+            8% { opacity: 1; }
+        }
+
         .subtitle {
-            font-size: 1.4rem;
-            color: #90e0ef;
+            font-size: 0.9rem;
+            color: #22d4a0;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(0, 255, 200, 0.06);
+            padding-bottom: 16px;
             margin-bottom: 30px;
             font-weight: 300;
         }
+
         .tagline {
-            font-size: 1.1rem;
-            color: #aaa;
-            margin-bottom: 40px;
-            border-top: 1px solid #1e2a3a;
+            font-size: 0.85rem;
+            color: #8baa9e;
+            margin-bottom: 35px;
+            border-top: 1px solid rgba(0, 255, 200, 0.06);
             padding-top: 25px;
         }
+
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px;
+            gap: 10px;
             margin-top: 10px;
         }
+
         .card {
-            background: #141c2b;
+            background: rgba(0, 255, 200, 0.02);
             padding: 14px 10px;
-            border-radius: 12px;
-            border: 1px solid #1e2a3a;
-            transition: 0.2s;
-            font-size: 0.9rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 200, 0.08);
+            color: #00d4a0;
+            text-decoration: none;
+            font-size: 0.85rem;
             font-weight: 500;
-            color: #c8d6e5;
-            text-decoration: none;
+            transition: 0.2s;
+            backdrop-filter: blur(2px);
             display: inline-block;
+            letter-spacing: 0.5px;
+            position: relative;
         }
+
         .card:hover {
-            background: #1a2639;
-            border-color: #0077b6;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 119, 182, 0.15);
+            background: rgba(0, 255, 200, 0.06);
+            border-color: #00ffc8;
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.06), inset 0 0 20px rgba(0, 255, 200, 0.02);
+            transform: translateY(-2px);
+            color: #00ffc8;
         }
+
+        .card::before {
+            content: '>';
+            margin-right: 6px;
+            opacity: 0.4;
+        }
+
         .footer {
-            margin-top: 45px;
-            font-size: 0.8rem;
-            color: #555;
-            border-top: 1px solid #1a1f2b;
-            padding-top: 25px;
-        }
-        .footer a {
-            color: #0077b6;
-            text-decoration: none;
-        }
-        .badge {
-            display: inline-block;
-            background: #0077b6;
-            color: #fff;
+            margin-top: 40px;
             font-size: 0.7rem;
-            padding: 2px 10px;
-            border-radius: 20px;
-            margin-top: 4px;
+            color: #2d4a40;
+            border-top: 1px solid rgba(0, 255, 200, 0.04);
+            padding-top: 25px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+        }
+
+        .footer a {
+            color: #2d6b55;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            color: #00ffc8;
+        }
+
+        /* Blinking cursor effect */
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2rem;
+            background: #00ffc8;
+            margin-left: 4px;
+            animation: blink 0.9s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #00ffc8;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .glitch {
+                font-size: 2.2rem;
+            }
+            .subtitle {
+                font-size: 0.7rem;
+                letter-spacing: 4px;
+            }
         }
     </style>
 </head>
 <body>
+
+    <canvas id="matrix-canvas"></canvas>
+
     <div class="container">
-        <h1>⚡ Elsha3er Lab</h1>
-        <div class="subtitle">Self-hosted · Private · Secure</div>
+        <div class="glitch">
+            <span>⚡ ELSHA3ER LAB</span>
+            <span class="cursor"></span>
+        </div>
+        <div class="subtitle">
+            <span class="status-dot"></span> SECURE · SELF-HOSTED · PRIVATE
+        </div>
         <div class="tagline">
-            Welcome to my homelab — a collection of self-hosted services running on my own infrastructure.
+            // access to internal services — encrypted & authenticated
         </div>
 
         <div class="grid">
-            <a href="https://grafana.elsha3er.uk" class="card">📊 Grafana</a>
-            <a href="https://portainer.elsha3er.uk" class="card">🐳 Portainer</a>
-            <a href="https://nextcloud.elsha3er.uk" class="card">☁️ Nextcloud</a>
-            <a href="https://jellyfin.elsha3er.uk" class="card">🎬 Jellyfin</a>
-            <a href="https://sonarr.elsha3er.uk" class="card">📺 Sonarr</a>
-            <a href="https://radarr.elsha3er.uk" class="card">🎥 Radarr</a>
-            <a href="https://jackett.elsha3er.uk" class="card">🔍 Jackett</a>
-            <a href="https://bazarr.elsha3er.uk" class="card">📝 Bazarr</a>
-            <a href="https://transmission.elsha3er.uk" class="card">⬇️ Transmission</a>
-            <a href="https://immich.elsha3er.uk" class="card">🖼️ Immich</a>
-            <a href="https://pihole.elsha3er.uk" class="card">🛡️ Pi-hole</a>
-            <a href="https://prometheus.elsha3er.uk" class="card">📈 Prometheus</a>
-            <a href="https://cadvisor.elsha3er.uk" class="card">📦 Cadvisor</a>
-            <a href="https://flaresolverr.elsha3er.uk" class="card">🔥 Flaresolverr</a>
+            <a href="https://grafana.elsha3er.uk" class="card">Grafana</a>
+            <a href="https://portainer.elsha3er.uk" class="card">Portainer</a>
+            <a href="https://nextcloud.elsha3er.uk" class="card">Nextcloud</a>
+            <a href="https://jellyfin.elsha3er.uk" class="card">Jellyfin</a>
+            <a href="https://sonarr.elsha3er.uk" class="card">Sonarr</a>
+            <a href="https://radarr.elsha3er.uk" class="card">Radarr</a>
+            <a href="https://jackett.elsha3er.uk" class="card">Jackett</a>
+            <a href="https://bazarr.elsha3er.uk" class="card">Bazarr</a>
+            <a href="https://transmission.elsha3er.uk" class="card">Transmission</a>
+            <a href="https://immich.elsha3er.uk" class="card">Immich</a>
+            <a href="https://pihole.elsha3er.uk" class="card">Pi‑hole</a>
+            <a href="https://prometheus.elsha3er.uk" class="card">Prometheus</a>
+            <a href="https://cadvisor.elsha3er.uk" class="card">Cadvisor</a>
+            <a href="https://flaresolverr.elsha3er.uk" class="card">FlareSolverr</a>
         </div>
 
         <div class="footer">
-            🚀 Powered by <a href="https://www.nginx.com/" target="_blank">Nginx Proxy Manager</a> &bull;
-            🔒 Secured with Let's Encrypt &bull;
-            🌐 Hosted on <a href="#" target="_blank">Elsha3er Homelab</a>
+            <span>🔒 256-bit TLS</span>
+            <span>🌐 <a href="https://www.nginx.com/" target="_blank">Nginx Proxy Manager</a></span>
+            <span>⚙️ <a href="#" target="_blank">Elsha3er Homelab</a></span>
+            <span>🛡️ Let's Encrypt</span>
         </div>
     </div>
+
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}:<>?';
+        const fontSize = 14;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.floor(Math.random() * -100);
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(10, 12, 15, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ffc8';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+
+                ctx.fillText(char, x, y);
+
+                if (y > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 60);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
 </body>
 </html>
