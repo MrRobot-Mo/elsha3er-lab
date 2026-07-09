@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elsha3er Lab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b0e14;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.4rem;
+            color: #90e0ef;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 40px;
+            border-top: 1px solid #1e2a3a;
+            padding-top: 25px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .card {
+            background: #141c2b;
+            padding: 14px 10px;
+            border-radius: 12px;
+            border: 1px solid #1e2a3a;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #c8d6e5;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .card:hover {
+            background: #1a2639;
+            border-color: #0077b6;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 119, 182, 0.15);
+        }
+        .footer {
+            margin-top: 45px;
+            font-size: 0.8rem;
+            color: #555;
+            border-top: 1px solid #1a1f2b;
+            padding-top: 25px;
+        }
+        .footer a {
+            color: #0077b6;
+            text-decoration: none;
+        }
+        .badge {
+            display: inline-block;
+            background: #0077b6;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Elsha3er Lab</h1>
+        <div class="subtitle">Self-hosted · Private · Secure</div>
+        <div class="tagline">
+            Welcome to my homelab — a collection of self-hosted services running on my own infrastructure.
+        </div>
+
+        <div class="grid">
+            <a href="https://grafana.elsha3er.uk" class="card">📊 Grafana</a>
+            <a href="https://portainer.elsha3er.uk" class="card">🐳 Portainer</a>
+            <a href="https://nextcloud.elsha3er.uk" class="card">☁️ Nextcloud</a>
+            <a href="https://jellyfin.elsha3er.uk" class="card">🎬 Jellyfin</a>
+            <a href="https://sonarr.elsha3er.uk" class="card">📺 Sonarr</a>
+            <a href="https://radarr.elsha3er.uk" class="card">🎥 Radarr</a>
+            <a href="https://jackett.elsha3er.uk" class="card">🔍 Jackett</a>
+            <a href="https://bazarr.elsha3er.uk" class="card">📝 Bazarr</a>
+            <a href="https://transmission.elsha3er.uk" class="card">⬇️ Transmission</a>
+            <a href="https://immich.elsha3er.uk" class="card">🖼️ Immich</a>
+            <a href="https://pihole.elsha3er.uk" class="card">🛡️ Pi-hole</a>
+            <a href="https://prometheus.elsha3er.uk" class="card">📈 Prometheus</a>
+            <a href="https://cadvisor.elsha3er.uk" class="card">📦 Cadvisor</a>
+            <a href="https://flaresolverr.elsha3er.uk" class="card">🔥 Flaresolverr</a>
+        </div>
+
+        <div class="footer">
+            🚀 Powered by <a href="https://www.nginx.com/" target="_blank">Nginx Proxy Manager</a> &bull;
+            🔒 Secured with Let's Encrypt &bull;
+            🌐 Hosted on <a href="#" target="_blank">Elsha3er Homelab</a>
+        </div>
+    </div>
+</body>
+</html>
